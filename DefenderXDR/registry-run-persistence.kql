@@ -1,0 +1,11 @@
+// HuntBeyond | Registry Run key modifications
+// Platform: DefenderXDR
+// Telemetry: DeviceRegistryEvents
+// ATT&CK: T1547.001
+// Status: Draft; not tenant validated
+// Tuning: Baseline approved startup applications.
+DeviceRegistryEvents
+| where Timestamp > ago(7d)
+| where ActionType == "RegistryValueSet"
+| where RegistryKey endswith @"\CurrentVersion\Run" or RegistryKey endswith @"\CurrentVersion\RunOnce"
+| project Timestamp, DeviceName, RegistryKey, RegistryValueName, RegistryValueData, InitiatingProcessFileName, DeviceId, ReportId

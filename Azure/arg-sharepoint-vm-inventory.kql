@@ -1,0 +1,9 @@
+// HuntBeyond | VM inventory for owner-led exposure review
+// Platform: Azure
+// Telemetry: Resources
+// ATT&CK: Inventory
+// Status: Draft; not tenant validated
+// Tuning: Resource Graph cannot establish SharePoint installation or patch status; join authorized software inventory.
+Resources
+| where type =~ "microsoft.compute/virtualmachines"
+| project subscriptionId, resourceGroup, name, location, osType=tostring(properties.storageProfile.osDisk.osType), tags

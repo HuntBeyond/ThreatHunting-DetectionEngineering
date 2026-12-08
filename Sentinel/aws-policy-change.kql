@@ -1,0 +1,10 @@
+// HuntBeyond | AWS IAM policy attachment or update
+// Platform: Sentinel
+// Telemetry: AWSCloudTrail
+// ATT&CK: T1098
+// Status: Draft; not tenant validated
+// Tuning: Compare against approved infrastructure automation and distinguish failures.
+AWSCloudTrail
+| where TimeGenerated > ago(14d)
+| where EventName in ("AttachRolePolicy","PutRolePolicy","AttachUserPolicy","PutUserPolicy","CreatePolicyVersion","SetDefaultPolicyVersion")
+| project TimeGenerated, EventName, UserIdentityArn, SourceIpAddress, ErrorCode, RequestParameters

@@ -1,0 +1,11 @@
+// HuntBeyond | AWS SES identity creation and verification
+// Platform: Sentinel
+// Telemetry: AWSCloudTrail
+// ATT&CK: Cloud abuse review
+// Status: Draft; not tenant validated
+// Tuning: Identity creation does not establish spam or successful verification.
+AWSCloudTrail
+| where TimeGenerated > ago(14d)
+| where EventSource == "ses.amazonaws.com"
+| where EventName in ("CreateEmailIdentity","VerifyDomainIdentity","VerifyEmailIdentity")
+| project TimeGenerated, EventName, UserIdentityArn, SourceIpAddress, RequestParameters, ErrorCode

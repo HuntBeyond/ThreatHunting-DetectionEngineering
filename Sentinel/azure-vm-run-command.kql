@@ -1,0 +1,10 @@
+// HuntBeyond | Azure VM Run Command operations
+// Platform: Sentinel
+// Telemetry: AzureActivity
+// ATT&CK: T1651
+// Status: Draft; not tenant validated
+// Tuning: Review approved maintenance and managed run-command variants.
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue contains "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND"
+| project TimeGenerated, Caller, ResourceId, ActivityStatusValue, CorrelationId, Properties

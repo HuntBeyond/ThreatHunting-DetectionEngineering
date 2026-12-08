@@ -1,0 +1,10 @@
+// HuntBeyond | AWS security group ingress changes
+// Platform: Sentinel
+// Telemetry: AWSCloudTrail
+// ATT&CK: T1562.007
+// Status: Draft; not tenant validated
+// Tuning: Inspect actual CIDRs and ports; not all changes weaken controls.
+AWSCloudTrail
+| where TimeGenerated > ago(14d)
+| where EventName in ("AuthorizeSecurityGroupIngress","ModifySecurityGroupRules","RevokeSecurityGroupIngress")
+| project TimeGenerated, EventName, UserIdentityArn, SourceIpAddress, RequestParameters, ErrorCode

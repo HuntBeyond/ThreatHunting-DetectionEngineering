@@ -1,0 +1,10 @@
+// HuntBeyond | Cosmos DB key listing operations
+// Platform: Sentinel
+// Telemetry: AzureActivity
+// ATT&CK: T1552
+// Status: Draft; not tenant validated
+// Tuning: Key listing may be routine; correlate resource access and caller baseline.
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue contains "MICROSOFT.DOCUMENTDB/DATABASEACCOUNTS/LISTKEYS"
+| project TimeGenerated, Caller, ResourceId, ActivityStatusValue, CorrelationId

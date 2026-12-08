@@ -1,0 +1,11 @@
+// HuntBeyond | Script files written to temporary directories
+// Platform: DefenderXDR
+// Telemetry: DeviceFileEvents
+// ATT&CK: T1105
+// Status: Draft; not tenant validated
+// Tuning: Installers and administrative tools commonly write temporary scripts.
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where FileName endswith ".ps1" or FileName endswith ".vbs" or FileName endswith ".vbe"
+| where FolderPath contains @"\AppData\Local\Temp\"
+| project Timestamp, DeviceName, FolderPath, SHA256, InitiatingProcessFileName, InitiatingProcessCommandLine, DeviceId, ReportId

@@ -1,0 +1,11 @@
+// HuntBeyond | SSH remote or dynamic forwarding review
+// Platform: DefenderXDR
+// Telemetry: DeviceProcessEvents
+// ATT&CK: T1572
+// Status: Draft; not tenant validated
+// Tuning: Forwarding is legitimate for many administrators; correlate destination and authorization.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("ssh","ssh.exe")
+| where ProcessCommandLine matches regex @"(^|\s)-(R|D)(\s|[0-9])"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, DeviceId, ReportId

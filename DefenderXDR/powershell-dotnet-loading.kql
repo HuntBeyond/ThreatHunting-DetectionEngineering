@@ -1,0 +1,12 @@
+// HuntBeyond | PowerShell reflective loading indicators
+// Platform: DefenderXDR
+// Telemetry: DeviceProcessEvents
+// ATT&CK: T1620
+// Status: Draft; not tenant validated
+// Tuning: Command line visibility is limited; correlate script block logs and endpoint alerts.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("powershell.exe","pwsh.exe")
+| where ProcessCommandLine contains "FromBase64String"
+| where ProcessCommandLine contains "Assembly" or ProcessCommandLine contains "Reflection"
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

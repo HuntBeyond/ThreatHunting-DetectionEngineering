@@ -19,7 +19,7 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 ### 📚 [Browse the full, linked query catalog](CATALOG.md)
 
-**30 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
+**47 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
 
 ## Featured research
 
@@ -46,3 +46,7 @@ Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) · [Research template](Researc
 ## Inspiration and independence
 
 The high-level platform-first layout draws inspiration from [SlimKQL / Hunting-Queries-Detection-Rules](https://github.com/SlimKQL/Hunting-Queries-Detection-Rules). HuntBeyond queries and descriptions were independently authored; no upstream queries are represented as original work here.
+
+## Original research series
+
+[Explore investigation hypotheses and evidence workflows](Threat-Hunting/research-series.md) for ClickFix, SharePoint, supply chain, cloud identity, Linux and AI-assisted adversary activity.

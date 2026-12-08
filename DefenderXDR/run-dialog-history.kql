@@ -1,0 +1,11 @@
+// HuntBeyond | Run dialog history modifications
+// Platform: DefenderXDR
+// Telemetry: DeviceRegistryEvents
+// ATT&CK: T1204
+// Status: Draft; not tenant validated
+// Tuning: RunMRU is not proof of execution; sensor visibility varies.
+DeviceRegistryEvents
+| where Timestamp > ago(7d)
+| where RegistryKey endswith @"\Explorer\RunMRU"
+| where RegistryValueData has_any ("powershell","mshta","curl","wscript","cmd")
+| project Timestamp, DeviceName, RegistryValueName, RegistryValueData, InitiatingProcessFileName, DeviceId, ReportId

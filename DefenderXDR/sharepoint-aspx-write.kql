@@ -1,0 +1,12 @@
+// HuntBeyond | ASPX writes under SharePoint directories
+// Platform: DefenderXDR
+// Telemetry: DeviceFileEvents
+// ATT&CK: T1505.003
+// Status: Draft; not tenant validated
+// Tuning: Patch and deployment activity may be benign; compare known-good files.
+DeviceFileEvents
+| where Timestamp > ago(14d)
+| where FileName endswith ".aspx"
+| where FolderPath contains @"\Web Server Extensions\"
+| where ActionType in ("FileCreated","FileModified")
+| project Timestamp, DeviceName, FolderPath, SHA256, InitiatingProcessFileName, DeviceId, ReportId

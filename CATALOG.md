@@ -4,7 +4,7 @@ Original research queries organised for Microsoft Defender XDR, Microsoft Sentin
 
 > **Status:** Research candidates. Queries are not tenant-validated or production-ready. Telemetry and column availability can vary.
 
-## Catalog (28 new queries plus 2 existing KQL queries)
+## Catalog (45 new queries plus 2 existing KQL queries)
 
 | Platform | Detection / hunt | ATT&CK or purpose |
 |---|---|---|
@@ -60,3 +60,27 @@ Original research queries organised for Microsoft Defender XDR, Microsoft Sentin
 ## Ethics & attribution
 
 Do not commit credentials, production customer data or internal case identifiers. ATT&CK mappings are candidate mappings, not claims of complete technique coverage. Original query material is published under the terms of this repository; the SlimKQL link is architectural inspiration only.
+
+## Research expansion
+
+| Platform | Query | ATT&CK or purpose |
+|---|---|---|
+| DefenderXDR | [Run dialog history modifications](DefenderXDR/run-dialog-history.kql) | T1204 |
+| DefenderXDR | [IIS worker spawning interpreters](DefenderXDR/sharepoint-worker-child.kql) | T1190, T1059 |
+| DefenderXDR | [ASPX writes under SharePoint directories](DefenderXDR/sharepoint-aspx-write.kql) | T1505.003 |
+| DefenderXDR | [VS Code process launching shell](DefenderXDR/vscode-extension-shell.kql) | T1059 |
+| DefenderXDR | [Script files written to temporary directories](DefenderXDR/script-temp-file.kql) | T1105 |
+| DefenderXDR | [Registry Run key modifications](DefenderXDR/registry-run-persistence.kql) | T1547.001 |
+| DefenderXDR | [SSH remote or dynamic forwarding review](DefenderXDR/ssh-tunnel-review.kql) | T1572 |
+| DefenderXDR | [Browser credential database file activity](DefenderXDR/browser-credential-store-access.kql) | T1555.003 |
+| DefenderXDR | [PowerShell reflective loading indicators](DefenderXDR/powershell-dotnet-loading.kql) | T1620 |
+| Sentinel | [RBCD attribute change](Sentinel/rbcd-directory-change.kql) | T1098 |
+| Sentinel | [High service ticket request volume](Sentinel/kerberos-service-ticket-volume.kql) | T1558.003 |
+| Sentinel | [AWS IAM policy attachment or update](Sentinel/aws-policy-change.kql) | T1098 |
+| Sentinel | [AWS SES identity creation and verification](Sentinel/aws-ses-identity-change.kql) | Cloud abuse review |
+| Sentinel | [Azure VM Run Command operations](Sentinel/azure-vm-run-command.kql) | T1651 |
+| Sentinel | [Cosmos DB key listing operations](Sentinel/cosmos-key-access.kql) | T1552 |
+| Sentinel | [AWS security group ingress changes](Sentinel/aws-security-group-change.kql) | T1562.007 |
+| Azure | [VM inventory for owner-led exposure review](Azure/arg-sharepoint-vm-inventory.kql) | Inventory |
+
+[Research series and investigation hypotheses](Threat-Hunting/research-series.md)

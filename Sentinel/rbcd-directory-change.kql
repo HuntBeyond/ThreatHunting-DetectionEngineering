@@ -1,0 +1,11 @@
+// HuntBeyond | RBCD attribute change
+// Platform: Sentinel
+// Telemetry: SecurityEvent
+// ATT&CK: T1098
+// Status: Draft; not tenant validated
+// Tuning: Requires directory change auditing and SACLs; verify EventData population.
+SecurityEvent
+| where TimeGenerated > ago(14d)
+| where EventID == 5136
+| where EventData contains "msDS-AllowedToActOnBehalfOfOtherIdentity"
+| project TimeGenerated, Computer, Account, EventData

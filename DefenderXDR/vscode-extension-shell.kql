@@ -1,0 +1,11 @@
+// HuntBeyond | VS Code process launching shell
+// Platform: DefenderXDR
+// Telemetry: DeviceProcessEvents
+// ATT&CK: T1059
+// Status: Draft; not tenant validated
+// Tuning: Developer terminals are expected; correlate extension installation and unexpected network activity.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("Code.exe","code","code-insiders")
+| where FileName in~ ("powershell.exe","pwsh.exe","cmd.exe","bash","sh")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessCommandLine, DeviceId, ReportId

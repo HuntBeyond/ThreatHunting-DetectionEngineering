@@ -1,0 +1,11 @@
+// HuntBeyond | IIS worker spawning interpreters
+// Platform: DefenderXDR
+// Telemetry: DeviceProcessEvents
+// ATT&CK: T1190, T1059
+// Status: Draft; not tenant validated
+// Tuning: Scope to SharePoint servers; correlate IIS logs and authorized applications.
+DeviceProcessEvents
+| where Timestamp > ago(14d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","wscript.exe","cscript.exe")
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessCommandLine, DeviceId, ReportId

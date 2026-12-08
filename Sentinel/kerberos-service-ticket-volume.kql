@@ -1,0 +1,12 @@
+// HuntBeyond | High service ticket request volume
+// Platform: Sentinel
+// Telemetry: SecurityEvent
+// ATT&CK: T1558.003
+// Status: Draft; not tenant validated
+// Tuning: Broad triage heuristic; account extraction and ticket fields must be validated; volume alone is not Kerberoasting.
+SecurityEvent
+| where TimeGenerated > ago(24h)
+| where EventID == 4769
+| summarize Requests=count() by Computer, Account, bin(TimeGenerated, 15m)
+| where Requests >= 100
+| order by Requests desc
