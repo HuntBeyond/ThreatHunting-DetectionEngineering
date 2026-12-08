@@ -1,0 +1,29 @@
+title: Office Application Launching a Script Interpreter
+id: 26b2d654-783c-4c69-b3a5-21ce331ad719
+status: experimental
+description: Identifies Office applications launching common script interpreters for investigation.
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+      - '\outlook.exe'
+  child:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\mshta.exe'
+      - '\cmd.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  condition: parent and child
+falsepositives:
+  - Approved macros and business automation
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059

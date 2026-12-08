@@ -1,0 +1,10 @@
+// Draft: Microsoft Defender XDR; validate against tenant schema.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("powershell.exe", "pwsh.exe", "curl.exe", "mshta.exe", "certutil.exe", "wscript.exe", "cscript.exe")
+| extend NumericHost = extract(@"(?i)https?://(0x[0-9a-f]{1,8}|[0-9]{1,12})(?:[:/\s\x22]|$)", 1, ProcessCommandLine)
+| where isnotempty(NumericHost)
+// Decimal candidates must fit in an unsigned 32-bit integer.
+// Leading-zero candidates require separate octal-aware normalization.
+| where NumericHost startswith "0" or tolong(NumericHost) between (0 .. 4294967295)
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName, ProcessCommandLine, NumericHost, InitiatingProcessFileName

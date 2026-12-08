@@ -2,30 +2,41 @@
 
 > Beyond indicators. Into adversary behaviour.
 
-**Rahul Reddy Challa — Independent security research portfolio**
+[![Offline utility tests](https://github.com/HuntBeyond/ThreatHunting-DetectionEngineering/actions/workflows/tests.yml/badge.svg)](https://github.com/HuntBeyond/ThreatHunting-DetectionEngineering/actions/workflows/tests.yml)
 
-Defensive research in threat hunting, detection engineering, incident response, cloud identity and digital forensics.
+**Rahul Reddy Challa | Security Research Portfolio**
 
-## Research library
+Independent defensive research focused on enterprise threat hunting, incident response, detection engineering and cloud security.
 
-- [Threat hunting](Threat-Hunting/clickfix.md)
-- [Detection engineering](Detection-Engineering/README.md)
-- [Cloud identity](Cloud-Security/identity.md)
-- [Kerberos delegation](Active-Directory/rbcd.md)
-- [Incident response](Incident-Response/playbook.md)
-- [Digital forensics](Digital-Forensics/evidence.md)
-- [SOC metrics](SOC-Playbooks/metrics.md)
-- [MITRE ATT&CK coverage](MITRE-ATTACK/coverage.md)
-- [Python utilities](Python-Tools/ipv4.py)
+## Start here
+
+| Research | Resource |
+|---|---|
+| Obfuscated IPv4 and ClickFix | [Hunt](Threat-Hunting/clickfix.md) |
+| Endpoint analytics | [KQL](Detection-Engineering/KQL/) · [Sigma](Detection-Engineering/Sigma/) · [SPL](Detection-Engineering/SPL/) |
+| Cloud identity | [Investigation](Cloud-Security/identity.md) |
+| Kerberos delegation | [RBCD](Active-Directory/rbcd.md) |
+| Incident response | [Playbook](Incident-Response/playbook.md) |
+| Forensics | [Evidence checklist](Digital-Forensics/evidence.md) |
+| SOC leadership | [Metrics](SOC-Playbooks/metrics.md) |
+| Offline analysis | [IPv4 normalizer](Python-Tools/ipv4.py) |
 
 ## Research standards
+Hypothesis → telemetry validation → hunt → evidence correlation → tuning → peer review → deployment → measurement.
 
-Hypothesis → telemetry validation → hunt → evidence correlation → tuning → peer review → measurement.
+All examples are independent, synthetic or generic. No employer or customer telemetry, internal identifiers or confidential incident details are included. Detection queries are draft candidates, not production-validated rules. Review permissions, retention, schema and false positives before deployment.
 
-Examples are generic or synthetic. Analytics are draft candidates requiring platform validation. No confidential employer or customer telemetry is intended for publication.
+## Local testing
+Run `python -m unittest discover -s tests -v` from the repository root. No external dependencies are required for the Python utility.
 
 ## References
-
 - [MITRE ATT&CK](https://attack.mitre.org/)
 - [Microsoft Defender advanced hunting](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-overview)
-- [Sigma](https://sigmahq.io/)
+- [Sigma specification](https://sigmahq.io/)
+- [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html)
+
+## Detection coverage
+See the [coverage matrix](MITRE-ATTACK/coverage.md) for draft analytics and validation status.
+
+## Contributing
+See [contribution guidance](CONTRIBUTING.md).

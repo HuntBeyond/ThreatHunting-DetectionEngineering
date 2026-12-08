@@ -1,0 +1,12 @@
+# Hunt title
+- Hypothesis:
+- Threat context and references:
+- Scope and time range:
+- Required telemetry and coverage:
+- Queries and version:
+- Expected benign behaviour:
+- Evidence and findings:
+- Confidence and limitations:
+- ATT&CK mapping:
+- Response and detection recommendations:
+- Peer review and validation:

@@ -1,0 +1,1 @@
+| tstats count min(_time) as first_seen max(_time) as last_seen from datamodel=Endpoint.Processes where Processes.parent_process_name IN ("winword.exe","excel.exe","outlook.exe","powerpnt.exe") Processes.process_name IN ("powershell.exe","cmd.exe","wscript.exe","cscript.exe") by Processes.dest Processes.user Processes.process_name Processes.parent_process_name Processes.process

@@ -1,0 +1,6 @@
+// Draft: investigate unexpected shell launches from Office applications.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("winword.exe", "excel.exe", "powerpnt.exe", "outlook.exe")
+| where FileName in~ ("powershell.exe", "pwsh.exe", "cmd.exe", "wscript.exe", "cscript.exe", "mshta.exe")
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName, ProcessCommandLine, InitiatingProcessFileName
