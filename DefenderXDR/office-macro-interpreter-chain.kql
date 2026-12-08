@@ -1,0 +1,12 @@
+// HuntBeyond | Office spawning command interpreters
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1059
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("winword.exe","excel.exe","outlook.exe","powerpnt.exe")
+| where FileName in~ ("powershell.exe","pwsh.exe","cmd.exe","wscript.exe","cscript.exe","mshta.exe")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

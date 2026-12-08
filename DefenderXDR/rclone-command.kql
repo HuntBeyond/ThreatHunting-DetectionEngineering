@@ -1,0 +1,12 @@
+// HuntBeyond | Rclone invocation for transfer review
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1567
+// Telemetry: DeviceProcessEvents
+// Tuning: Rclone is commonly used for authorized backups; process execution alone does not establish exfiltration.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "rclone.exe"
+| where ProcessCommandLine has_any ("copy","sync","move","serve")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

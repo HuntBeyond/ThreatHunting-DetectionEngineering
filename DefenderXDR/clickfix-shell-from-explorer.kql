@@ -1,0 +1,14 @@
+// HuntBeyond | Potential ClickFix shell launch from Explorer
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1204, T1059
+// Telemetry: DeviceProcessEvents
+// Tuning: An Explorer parent does not establish that the Run dialog was used; correlate user activity and command provenance.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName =~ "explorer.exe"
+| where FileName in~ ("powershell.exe","pwsh.exe","mshta.exe","wscript.exe","cscript.exe","cmd.exe")
+| where ProcessCommandLine has_any ("http","https","-enc","-encodedcommand","iwr","irm","downloadstring","frombase64string")
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, AccountName, InitiatingProcessCommandLine, DeviceId, ReportId
+| order by Timestamp desc

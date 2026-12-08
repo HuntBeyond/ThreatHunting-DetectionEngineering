@@ -1,0 +1,12 @@
+// HuntBeyond | OAuth delegated permission grants
+// Platform: Sentinel
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1098
+// Telemetry: AuditLogs
+// Tuning: Investigate granted scope, consenting identity and publisher trust.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName has_any ("Consent to application","Add delegated permission grant","Add app role assignment to service principal")
+| project TimeGenerated, OperationName, Result, InitiatedBy, TargetResources, CorrelationId
+| order by TimeGenerated desc

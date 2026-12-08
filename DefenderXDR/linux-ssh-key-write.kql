@@ -1,0 +1,12 @@
+// HuntBeyond | Linux authorized_keys file modifications
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1098.004
+// Telemetry: DeviceFileEvents
+// Tuning: File modification telemetry availability varies by sensor and Linux distro.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "authorized_keys"
+| where ActionType in ("FileCreated","FileModified")
+| project Timestamp, DeviceName, FolderPath, ActionType, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountName, DeviceId, ReportId

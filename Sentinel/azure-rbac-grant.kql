@@ -1,0 +1,12 @@
+// HuntBeyond | Azure RBAC assignment writes
+// Platform: Sentinel
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1098
+// Telemetry: AzureActivity
+// Tuning: Distinguish successful writes from failed operations and authorized deployment automation.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+AzureActivity
+| where TimeGenerated > ago(14d)
+| where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE"
+| project TimeGenerated, Caller, ActivityStatusValue, ResourceGroup, ResourceId, CorrelationId, Properties
+| order by TimeGenerated desc

@@ -1,0 +1,14 @@
+// HuntBeyond | Linux download-to-shell execution patterns
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1059.004, T1105
+// Telemetry: DeviceProcessEvents
+// Tuning: OSPlatform is not universally present in DeviceProcessEvents across environments; remove the predicate or join DeviceInfo where needed.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where OSPlatform =~ "Linux"
+| where FileName in~ ("bash","sh","zsh")
+| where ProcessCommandLine has_any ("curl","wget")
+| where ProcessCommandLine contains "|" or ProcessCommandLine contains " -c "
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

@@ -1,0 +1,12 @@
+// HuntBeyond | Active Directory discovery utilities
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1018, T1069.002
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("nltest.exe","dsquery.exe","net.exe","net1.exe")
+| where ProcessCommandLine has_any ("/dclist:","/domain_trusts","group /domain","user /domain","dsquery")
+| project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

@@ -1,0 +1,12 @@
+// HuntBeyond | Uncommon remote support tools executing
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1219
+// Telemetry: DeviceProcessEvents
+// Tuning: Check your organization's approved remote support tools and signers.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("anydesk.exe","rustdesk.exe","teamviewer.exe","screenconnect.clientservice.exe")
+| summarize FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Executions=count() by DeviceName, FileName, AccountName, DeviceId
+| order by Executions desc

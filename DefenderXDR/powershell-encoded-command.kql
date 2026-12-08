@@ -1,0 +1,13 @@
+// HuntBeyond | PowerShell encoded command execution
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1059.001, T1027
+// Telemetry: DeviceProcessEvents
+// Tuning: Encoded commands occur in benign administration; do not assume Base64 itself is malicious.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("powershell.exe","pwsh.exe")
+| where ProcessCommandLine matches regex @"(?i)(^|\s)[-/](enc|encodedcommand|e)(\s|:)"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId
+| order by Timestamp desc

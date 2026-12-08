@@ -1,0 +1,12 @@
+// HuntBeyond | Browser launching script interpreter
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1204, T1059
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where InitiatingProcessFileName in~ ("msedge.exe","chrome.exe","firefox.exe","brave.exe")
+| where FileName in~ ("powershell.exe","pwsh.exe","cmd.exe","mshta.exe","wscript.exe")
+| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, FileName, ProcessCommandLine, InitiatingProcessCommandLine, DeviceId, ReportId

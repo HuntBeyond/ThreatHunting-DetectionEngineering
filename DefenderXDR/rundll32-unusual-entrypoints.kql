@@ -1,0 +1,12 @@
+// HuntBeyond | Rundll32 suspicious scripting entry points
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1218.011
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "rundll32.exe"
+| where ProcessCommandLine has_any ("javascript:","mshtml","RunHTMLApplication","url.dll,FileProtocolHandler")
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName, AccountName, DeviceId, ReportId

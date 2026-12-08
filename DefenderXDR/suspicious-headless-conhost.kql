@@ -1,0 +1,12 @@
+// HuntBeyond | Conhost headless process argument
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1059
+// Telemetry: DeviceProcessEvents
+// Tuning: Headless console hosting can be legitimate; correlate descendant processes and downloaded binaries.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "conhost.exe"
+| where ProcessCommandLine contains "--headless"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, DeviceId, ReportId

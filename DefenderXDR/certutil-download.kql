@@ -1,0 +1,13 @@
+// HuntBeyond | CertUtil URL cache retrieval
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1105
+// Telemetry: DeviceProcessEvents
+// Tuning: Certificate troubleshooting can produce similar commands; correlate network destination and output.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "certutil.exe"
+| where ProcessCommandLine contains "-urlcache"
+| where ProcessCommandLine contains "-split" or ProcessCommandLine contains "-f"
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName, AccountName, DeviceId, ReportId

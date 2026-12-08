@@ -1,0 +1,12 @@
+// HuntBeyond | Azure Resource Graph public blob access settings
+// Platform: Azure
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: Exposure inventory (not ATT&CK detection)
+// Telemetry: Resource Graph Resources
+// Tuning: A missing/null property is not necessarily public; validate effective resource and container configuration.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+Resources
+| where type =~ "microsoft.storage/storageaccounts"
+| extend publicAccess=tostring(properties.allowBlobPublicAccess)
+| project subscriptionId, resourceGroup, name, location, publicAccess
+| order by subscriptionId asc, name asc

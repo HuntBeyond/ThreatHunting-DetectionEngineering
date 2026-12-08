@@ -1,0 +1,14 @@
+// HuntBeyond | Entra privileged role assignment audit
+// Platform: Sentinel
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1098
+// Telemetry: AuditLogs
+// Tuning: Review privileged role scope, role ID and PIM eligibility/activation semantics; this is a broad role-assignment hunt.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+AuditLogs
+| where TimeGenerated > ago(14d)
+| where OperationName has "Add member to role"
+| extend Actor=tostring(InitiatedBy.user.userPrincipalName)
+| extend ActorApp=tostring(InitiatedBy.app.displayName)
+| project TimeGenerated, OperationName, Result, Actor, ActorApp, TargetResources, CorrelationId
+| order by TimeGenerated desc

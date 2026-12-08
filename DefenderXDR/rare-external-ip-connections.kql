@@ -1,0 +1,14 @@
+// HuntBeyond | Rare outbound IPv4 destinations
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1071
+// Telemetry: DeviceNetworkEvents
+// Tuning: RemoteIPType and ActionType values require local verification; CDN and SaaS destinations are frequently benign.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceNetworkEvents
+| where Timestamp > ago(7d)
+| where ActionType == "ConnectionSuccess"
+| where RemoteIPType == "Public"
+| summarize Devices=dcount(DeviceId), Connections=count(), SampleDevices=make_set(DeviceName,5), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by RemoteIP
+| where Devices <= 2 and Connections >= 2
+| order by Connections desc

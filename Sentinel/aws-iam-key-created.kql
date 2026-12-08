@@ -1,0 +1,12 @@
+// HuntBeyond | AWS IAM access key creation
+// Platform: Sentinel
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1098.001
+// Telemetry: AWSCloudTrail
+// Tuning: CloudTrail field availability depends on the Sentinel connector and schema version.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+AWSCloudTrail
+| where TimeGenerated > ago(14d)
+| where EventName == "CreateAccessKey"
+| project TimeGenerated, EventName, EventSource, UserIdentityArn, SourceIpAddress, AWSRegion, ErrorCode, RequestParameters, ResponseElements
+| order by TimeGenerated desc

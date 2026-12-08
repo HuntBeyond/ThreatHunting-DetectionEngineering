@@ -1,0 +1,13 @@
+// HuntBeyond | Service creation with script interpreters
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1543.003
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "sc.exe"
+| where ProcessCommandLine contains " create "
+| where ProcessCommandLine has_any ("powershell","cmd.exe","wscript","mshta")
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

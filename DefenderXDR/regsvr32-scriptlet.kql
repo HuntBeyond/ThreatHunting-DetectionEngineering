@@ -1,0 +1,13 @@
+// HuntBeyond | Regsvr32 remote scriptlet invocation
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1218.010
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "regsvr32.exe"
+| where ProcessCommandLine contains "scrobj.dll"
+| where ProcessCommandLine has_any ("http","https","/i:")
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName, AccountName, DeviceId, ReportId

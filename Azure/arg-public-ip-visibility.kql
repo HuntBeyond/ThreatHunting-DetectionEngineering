@@ -1,0 +1,11 @@
+// HuntBeyond | Azure Resource Graph public IP inventory
+// Platform: Azure
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: Exposure inventory (not ATT&CK detection)
+// Telemetry: Resource Graph Resources
+// Tuning: Runs in Azure Resource Graph Explorer, not Sentinel Logs or Defender advanced hunting.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+Resources
+| where type =~ "microsoft.network/publicipaddresses"
+| project subscriptionId, resourceGroup, name, location, ipAddress=tostring(properties.ipAddress), allocation=tostring(properties.publicIPAllocationMethod), sku=tostring(sku.name)
+| order by subscriptionId asc, name asc

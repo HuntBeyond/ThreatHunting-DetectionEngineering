@@ -1,0 +1,12 @@
+// HuntBeyond | WMI remote process creation attempts
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1047
+// Telemetry: DeviceProcessEvents
+// Tuning: The query catches WMIC CLI syntax only, not all WMI process execution.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "wmic.exe"
+| where ProcessCommandLine contains "process" and ProcessCommandLine contains "call" and ProcessCommandLine contains "create"
+| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName, DeviceId, ReportId

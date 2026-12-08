@@ -1,0 +1,12 @@
+// HuntBeyond | BITSAdmin transfer command
+// Platform: DefenderXDR
+// Type: Hunting query (NOT production-validated)
+// ATT&CK: T1105
+// Telemetry: DeviceProcessEvents
+// Tuning: Review expected administrative activity and validate all required tables and columns before production use.
+// Note: Adjust lookback, thresholds and approved activity to your environment.
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName =~ "bitsadmin.exe"
+| where ProcessCommandLine has_any ("/transfer","/addfile","/resume")
+| project Timestamp, DeviceName, ProcessCommandLine, InitiatingProcessFileName, AccountName, DeviceId, ReportId
