@@ -1,0 +1,8 @@
+// HuntBeyond | IIS2Bleed CVE-2026-145705 | Research candidate, not tenant-tested.
+// Endpoint behavior is generic post-exploitation, not proof of memory disclosure.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| where RemoteIPType == "Public" and ActionType == "ConnectionSuccess"
+| summarize Connections=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), URLs=make_set(RemoteUrl,20) by DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName
+| order by Connections asc
