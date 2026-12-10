@@ -100,3 +100,15 @@ Do not commit credentials, production customer data or internal case identifiers
 | DefenderXDR | [network](DefenderXDR/nemesiis-network.kql) | Outbound review |
 | DefenderXDR | [reported-iocs](DefenderXDR/nemesiis-reported-iocs.kql) | Unverified indicators |
 | Splunk | [WAF patterns](Detection-Engineering/SPL/nemesiis-waf.spl) | T1190 candidate |
+
+## IIS2Bleed research candidates
+
+[Investigation guide](Threat-Hunting/iis2bleed.md)
+
+- [iis2bleed-exposure.kql](DefenderXDR/iis2bleed-exposure.kql)
+- [iis2bleed-worker-execution.kql](DefenderXDR/iis2bleed-worker-execution.kql)
+- [iis2bleed-webshell.kql](DefenderXDR/iis2bleed-webshell.kql)
+- [iis2bleed-outbound.kql](DefenderXDR/iis2bleed-outbound.kql)
+- [iis2bleed-http-correlation.kql](Sentinel/iis2bleed-http-correlation.kql)
+- [iis2bleed-bugcheck.kql](Sentinel/iis2bleed-bugcheck.kql)
+- [iis2bleed-http-correlation.spl](Detection-Engineering/SPL/iis2bleed-http-correlation.spl)
