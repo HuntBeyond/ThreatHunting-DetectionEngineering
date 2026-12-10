@@ -1,0 +1,13 @@
+// HuntBeyond | IIS2Bleed CVE-2026-145705 | Research candidate, not tenant-tested.
+// Endpoint behavior is generic post-exploitation, not proof of memory disclosure.
+// Requires W3CIISLog with populated client/server IP and Win32 status.
+let Staging = W3CIISLog
+| where TimeGenerated > ago(30d)
+| where toint(scStatus) == 404 and csUriStem matches regex @"(?i)~[0-9]+"
+| project cIP, sIP, StageTime=TimeGenerated, StageURI=csUriStem;
+W3CIISLog
+| where TimeGenerated > ago(30d)
+| where toint(scStatus) == 206 and toint(scWin32Status) == 998
+| join kind=inner Staging on cIP, sIP
+| where abs(datetime_diff("second", TimeGenerated, StageTime)) <= 30
+| project TimeGenerated, Computer, cIP, sIP, csUriStem, StageTime, StageURI, scStatus, scWin32Status
