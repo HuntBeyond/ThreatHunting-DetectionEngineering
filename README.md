@@ -19,9 +19,11 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 ### 📚 [Browse the full, linked query catalog](CATALOG.md)
 
-**55 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
+**61 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
 
 ## Featured research
+
+**IIS2Bleed / HTTP.sys memory disclosure:** [Hunting guide](Threat-Hunting/iis2bleed.md) · [Sentinel correlation](Sentinel/iis2bleed-http-correlation.kql) · [Splunk correlation](Detection-Engineering/SPL/iis2bleed-http-correlation.spl)
 
 **NemesIIS / IIS exploitation (research draft):** [Hunting guide](Threat-Hunting/nemesiis.md) · [Compiler correlation KQL](DefenderXDR/nemesiis-compiler-correlation.kql) · [WAF SPL](Detection-Engineering/SPL/nemesiis-waf.spl)
 
