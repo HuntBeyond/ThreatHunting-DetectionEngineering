@@ -1,0 +1,8 @@
+// HuntBeyond | IIS2Bleed CVE-2026-145705 | Research candidate, not tenant-tested.
+// Endpoint behavior is generic post-exploitation, not proof of memory disclosure.
+// Windows System events must be collected; validate provider and event text locally.
+Event
+| where TimeGenerated > ago(30d)
+| where EventLog =~ "System" and EventID == 1001
+| where RenderedDescription contains "0x0000003b" or RenderedDescription contains "HTTP.sys"
+| project TimeGenerated, Computer, Source, EventID, RenderedDescription
