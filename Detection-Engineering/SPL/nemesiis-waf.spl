@@ -1,0 +1,6 @@
+index=waf earliest=-30d
+| eval decoded_uri=lower(urldecode(coalesce(request_uri,uri,url,cs_uri_stem)))
+| where like(decoded_uri,"%netfx4-aspnet_webadmin%") OR like(decoded_uri,"%/windows/winsxs/%") OR (match(decoded_uri,"/\\.\\.\\.?\\.?/") AND match(decoded_uri,"aspx|aspnet"))
+| stats count min(_time) as firstSeen max(_time) as lastSeen values(decoded_uri) as requestURI values(status) as HTTPStatus values(action) as action by src_ip dest_ip
+| convert ctime(firstSeen) ctime(lastSeen)
+| sort - count
