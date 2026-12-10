@@ -1,0 +1,18 @@
+// HuntBeyond | NemesIIS research candidate
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Status: Draft, not tenant-tested. CVE association unverified.
+// T1059/T1082; same worker correlation, not proof of causality. Tune five-minute window; deduplicate before deployment.
+let CompilerExecution = DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" and FileName =~ "vbc.exe"
+| project DeviceId, CompilerTime=Timestamp, WorkerPID=InitiatingProcessId, WorkerStart=InitiatingProcessCreationTime, CompilerCommand=ProcessCommandLine;
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe"
+| where FileName in~ ("cmd.exe","powershell.exe","pwsh.exe","whoami.exe","hostname.exe","ipconfig.exe","netstat.exe","net.exe","net1.exe","tasklist.exe","route.exe","curl.exe","certutil.exe","bitsadmin.exe","rundll32.exe","mshta.exe")
+| join kind=inner CompilerExecution on DeviceId
+| where InitiatingProcessId == WorkerPID and InitiatingProcessCreationTime == WorkerStart
+| where Timestamp between (CompilerTime .. (CompilerTime + 5m))
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, CompilerTime, CompilerCommand, InitiatingProcessId, InitiatingProcessAccountName, ReportId, DeviceId
+| order by Timestamp desc
