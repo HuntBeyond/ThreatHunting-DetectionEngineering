@@ -19,9 +19,11 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 ### 📚 [Browse the full, linked query catalog](CATALOG.md)
 
-**47 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
+**55 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
 
 ## Featured research
+
+**NemesIIS / IIS exploitation (research draft):** [Hunting guide](Threat-Hunting/nemesiis.md) · [Compiler correlation KQL](DefenderXDR/nemesiis-compiler-correlation.kql) · [WAF SPL](Detection-Engineering/SPL/nemesiis-waf.spl)
 
 **ClickFix / numeric IPv4 host obfuscation:** [Hunting guide](Threat-Hunting/clickfix.md) · [Existing KQL](Detection-Engineering/KQL/numeric-ipv4.kql) · [Offline IPv4 normalizer](Python-Tools/ipv4.py)
 
