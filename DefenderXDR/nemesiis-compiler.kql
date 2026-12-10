@@ -1,0 +1,10 @@
+// HuntBeyond | NemesIIS research candidate
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Status: Draft, not tenant-tested. CVE association unverified.
+// T1127 candidate; normal ASP.NET compilation is common.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" and FileName =~ "vbc.exe"
+| summarize ExecutionCount=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), CommandLines=make_set(ProcessCommandLine,20) by DeviceId, DeviceName, InitiatingProcessId, InitiatingProcessCreationTime, bin(Timestamp,1m)
+| order by ExecutionCount desc
