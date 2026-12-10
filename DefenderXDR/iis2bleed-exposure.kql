@@ -1,0 +1,6 @@
+// HuntBeyond | IIS2Bleed CVE-2026-145705 | Research candidate, not tenant-tested.
+// Endpoint behavior is generic post-exploitation, not proof of memory disclosure.
+DeviceTvmSoftwareVulnerabilities
+| where CveId == "CVE-2026-145705"
+| join kind=leftouter (DeviceInfo | summarize arg_max(Timestamp, *) by DeviceId | project DeviceId, IsInternetFacing, OSPlatform, MachineGroup) on DeviceId
+| project DeviceName, SoftwareName, SoftwareVersion, CveId, IsInternetFacing, OSPlatform, MachineGroup
