@@ -1,0 +1,9 @@
+index=iis earliest=-30d
+| eval client=coalesce(c_ip,src_ip), server=coalesce(s_ip,dest_ip), status=tonumber(coalesce(sc_status,status)), win32=tonumber(sc_win32_status), uri=coalesce(cs_uri_stem,uri)
+| where isnotnull(client) AND isnotnull(server)
+| eval stage=if(status=404 AND match(uri,"~[0-9]+"),1,0), partial=if(status=206 AND win32=998,1,0)
+| where stage=1 OR partial=1
+| sort 0 _time
+| streamstats time_window=30s count(eval(stage=1)) as preceding_stages by client server
+| where partial=1 AND preceding_stages>0
+| table _time client server uri status win32 preceding_stages
