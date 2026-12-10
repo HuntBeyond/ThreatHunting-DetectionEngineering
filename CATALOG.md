@@ -84,3 +84,19 @@ Do not commit credentials, production customer data or internal case identifiers
 | Azure | [VM inventory for owner-led exposure review](Azure/arg-sharepoint-vm-inventory.kql) | Inventory |
 
 [Research series and investigation hypotheses](Threat-Hunting/research-series.md)
+
+## NemesIIS research candidates
+
+[Investigation guide and limitations](Threat-Hunting/nemesiis.md)
+
+| Platform | Query | Purpose |
+|---|---|---|
+| DefenderXDR | [vulnerability](DefenderXDR/nemesiis-vulnerability.kql) | Inventory |
+| DefenderXDR | [compiler](DefenderXDR/nemesiis-compiler.kql) | Compilation baseline |
+| DefenderXDR | [compiler-correlation](DefenderXDR/nemesiis-compiler-correlation.kql) | Execution correlation |
+| DefenderXDR | [recon](DefenderXDR/nemesiis-recon.kql) | Discovery |
+| DefenderXDR | [webshell](DefenderXDR/nemesiis-webshell.kql) | T1505.003 |
+| DefenderXDR | [machine-key](DefenderXDR/nemesiis-machine-key.kql) | Configuration access |
+| DefenderXDR | [network](DefenderXDR/nemesiis-network.kql) | Outbound review |
+| DefenderXDR | [reported-iocs](DefenderXDR/nemesiis-reported-iocs.kql) | Unverified indicators |
+| Splunk | [WAF patterns](Detection-Engineering/SPL/nemesiis-waf.spl) | T1190 candidate |
