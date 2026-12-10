@@ -1,0 +1,10 @@
+// HuntBeyond | NemesIIS research candidate
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Status: Draft, not tenant-tested. CVE association unverified.
+// Potential configuration access only; direct in-process reads may be invisible. Protect sensitive command-line data.
+DeviceProcessEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| where ProcessCommandLine contains "machineKey" or ProcessCommandLine contains "validationKey" or ProcessCommandLine contains "decryptionKey" or ProcessCommandLine contains "machine.config" or ProcessCommandLine contains "web.config" or ProcessCommandLine contains "appcmd"
+| project Timestamp, DeviceName, FileName, ProcessCommandLine, InitiatingProcessFileName, InitiatingProcessCommandLine, AccountName, DeviceId, ReportId
