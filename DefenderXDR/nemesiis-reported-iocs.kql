@@ -1,0 +1,11 @@
+// HuntBeyond | NemesIIS research candidate
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Status: Draft, not tenant-tested. CVE association unverified.
+// Unverified indicators from prior draft; no attribution or blocking recommendation. Check WAF and load balancer logs.
+// Unverified reported indicators; validate provenance before enabling.
+let IOCs = dynamic(["38.107.226.234","23.166.88.228","68.168.29.23","67.220.7.79","23.166.88.28","38.114.120.119","38.91.106.108","38.75.137.171"]);
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where RemoteIP in (IOCs)
+| project Timestamp, DeviceName, ActionType, LocalIP, LocalPort, RemoteIP, RemotePort, RemoteUrl, InitiatingProcessFileName, InitiatingProcessCommandLine
