@@ -1,0 +1,8 @@
+// HuntBeyond | IIS2Bleed CVE-2026-145705 | Research candidate, not tenant-tested.
+// Endpoint behavior is generic post-exploitation, not proof of memory disclosure.
+DeviceFileEvents
+| where Timestamp > ago(30d)
+| where ActionType in ("FileCreated","FileModified","FileRenamed")
+| where FileName matches regex @"(?i)\.(aspx|ashx|asmx|asp)$"
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| project Timestamp, DeviceName, FileName, FolderPath, SHA256, InitiatingProcessCommandLine, DeviceId, ReportId
