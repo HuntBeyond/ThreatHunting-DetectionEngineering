@@ -1,0 +1,11 @@
+// HuntBeyond | NemesIIS research candidate
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Status: Draft, not tenant-tested. CVE association unverified.
+// Potential T1071/T1105; baseline legitimate APIs and proxies.
+DeviceNetworkEvents
+| where Timestamp > ago(30d)
+| where InitiatingProcessFileName =~ "w3wp.exe" or InitiatingProcessParentFileName =~ "w3wp.exe"
+| where RemoteIPType == "Public" and ActionType == "ConnectionSuccess"
+| summarize ConnectionCount=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), RemoteURLs=make_set(RemoteUrl,20), CommandLines=make_set(InitiatingProcessCommandLine,20) by DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName
+| order by ConnectionCount asc
