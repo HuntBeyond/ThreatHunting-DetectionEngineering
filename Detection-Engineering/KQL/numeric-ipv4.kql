@@ -1,10 +1,29 @@
-// Draft: Microsoft Defender XDR; validate against tenant schema.
+// HuntBeyond | Obfuscated IPv4 in LOLBin command lines
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: DeviceProcessEvents
+// Type: Hunting query; research candidate, not tenant-validated
+// ATT&CK: T1027 (context dependent); T1105 if transfer is independently confirmed.
+// Hypothesis: A shell or downloader may use a noncanonical numeric IPv4 URL.
+// Tuning: Review approved automation, development and legitimate numeric URLs.
+// Scope: Single-integer decimal, hexadecimal and octal HTTP(S) hosts.
 DeviceProcessEvents
-| where Timestamp > ago(7d)
-| where FileName in~ ("powershell.exe", "pwsh.exe", "curl.exe", "mshta.exe", "certutil.exe", "wscript.exe", "cscript.exe")
-| extend NumericHost = extract(@"(?i)https?://(0x[0-9a-f]{1,8}|[0-9]{1,12})(?:[:/\s\x22]|$)", 1, ProcessCommandLine)
+| where Timestamp > ago(30d)
+| where FileName in~ (
+    "curl.exe", "powershell.exe", "pwsh.exe", "mshta.exe",
+    "wscript.exe", "cscript.exe", "certutil.exe", "bitsadmin.exe",
+    "wget.exe", "rundll32.exe", "regsvr32.exe", "msiexec.exe"
+)
+| extend NumericHosts = extract_all(@"(?i)https?://(0x[0-9a-f]{1,8}|0[0-7]{1,10}|0[0-3][0-7]{10}|[1-9][0-9]{0,9}|0)(?::[0-9]{1,5})?(?:[/?#\s\x22\x27]|$)", ProcessCommandLine)
+| mv-expand NumericHost = NumericHosts to typeof(string)
 | where isnotempty(NumericHost)
-// Decimal candidates must fit in an unsigned 32-bit integer.
-// Leading-zero candidates require separate octal-aware normalization.
-| where NumericHost startswith "0" or tolong(NumericHost) between (0 .. 4294967295)
-| project Timestamp, DeviceId, DeviceName, ReportId, FileName, ProcessCommandLine, NumericHost, InitiatingProcessFileName
+| extend Representation = case(
+    NumericHost startswith "0x", "Hexadecimal",
+    NumericHost startswith "0" and strlen(NumericHost) > 1, "Octal",
+    "Decimal"
+)
+| where Representation != "Decimal" or (tolong(NumericHost) between (0 .. 4294967295))
+// Hexadecimal and octal ranges are bounded by the extraction pattern.
+| project Timestamp, DeviceId, DeviceName, ReportId, FileName,
+    ProcessCommandLine, NumericHost, Representation, ProcessId, ProcessCreationTime,
+    InitiatingProcessFileName, InitiatingProcessCommandLine, AccountName
+| order by Timestamp desc
