@@ -4,7 +4,7 @@ Original research queries organised for Microsoft Defender XDR, Microsoft Sentin
 
 > **Status:** Research candidates. Queries are not tenant-validated or production-ready. Telemetry and column availability can vary.
 
-## Catalog (45 new queries plus 2 existing KQL queries)
+## Catalog (core queries)
 
 | Platform | Detection / hunt | ATT&CK or purpose |
 |---|---|---|
@@ -18,6 +18,7 @@ Original research queries organised for Microsoft Defender XDR, Microsoft Sentin
 | DefenderXDR | [Conhost headless process argument](DefenderXDR/suspicious-headless-conhost.kql) | T1059 |
 | DefenderXDR | [Linux authorized_keys file modifications](DefenderXDR/linux-ssh-key-write.kql) | T1098.004 |
 | DefenderXDR | [Linux download-to-shell execution patterns](DefenderXDR/linux-curl-shell.kql) | T1059.004, T1105 |
+| DefenderXDR | [Multiple service principals signing in from the same IP](DefenderXDR/entra-multiple-service-principals-same-ip.kql) | T1078.004 (context dependent); [investigation guide](Cloud-Security/spn-shared-ip.md) |
 | DefenderXDR | [MSHTA command with remote content](DefenderXDR/remote-mshta.kql) | T1218.005 |
 | DefenderXDR | [Office spawning command interpreters](DefenderXDR/office-macro-interpreter-chain.kql) | T1059 |
 | DefenderXDR | [Potential ClickFix shell launch from Explorer](DefenderXDR/clickfix-shell-from-explorer.kql) | T1204, T1059 |
