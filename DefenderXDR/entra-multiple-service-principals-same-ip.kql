@@ -1,0 +1,31 @@
+// HuntBeyond | Multiple service principals signing in from the same IP
+// Platform: Microsoft Defender XDR Advanced Hunting
+// Telemetry: EntraIdSpnSignInEvents (Microsoft Entra ID P2)
+// Type: Hunting query; research candidate, not tenant-validated
+// ATT&CK: T1078.004 (Cloud Accounts) only if unauthorized credential use is established.
+// Hypothesis: A common source may be using credentials belonging to multiple workloads.
+// Tuning: Baseline shared cloud egress, NAT, automation and service providers.
+let Lookback = 7d;
+let TimeWindow = 1h;
+let MinServicePrincipals = 3;
+EntraIdSpnSignInEvents
+| where Timestamp > ago(Lookback)
+| where ErrorCode == 0
+| where IsManagedIdentity == false
+| where isnotempty(IPAddress) and isnotempty(ServicePrincipalId)
+| summarize
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp),
+    SuccessfulSignInEvents = count(),
+    DistinctServicePrincipals = dcount(ServicePrincipalId),
+    ServicePrincipalIds = make_set(ServicePrincipalId, 100),
+    ServicePrincipalNames = make_set(ServicePrincipalName, 100),
+    ApplicationIds = make_set(ApplicationId, 100),
+    Applications = make_set(Application, 100),
+    Resources = make_set(ResourceDisplayName, 100),
+    ResourceTenantIds = make_set(ResourceTenantId, 100),
+    UserAgents = make_set(UserAgent, 20),
+    Countries = make_set(Country, 20)
+    by TenantId, IPAddress, WindowStart = bin(Timestamp, TimeWindow)
+| where DistinctServicePrincipals >= MinServicePrincipals
+| order by DistinctServicePrincipals desc, SuccessfulSignInEvents desc
