@@ -19,7 +19,7 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 ### 📚 [Browse the full, linked query catalog](CATALOG.md)
 
-**61 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
+**62 KQL research queries** currently indexed (including 2 legacy queries), plus SPL and Sigma examples. These are draft candidates requiring review—not claims of tested detection coverage.
 
 ## Featured research
 
@@ -29,7 +29,7 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 **ClickFix / numeric IPv4 host obfuscation:** [Hunting guide](Threat-Hunting/clickfix.md) · [Decimal, hexadecimal and octal command-line hunt](Detection-Engineering/KQL/numeric-ipv4.kql) · [Offline IPv4 normalizer](Python-Tools/ipv4.py)
 
-**Cloud identity abuse:** [Role assignments](Sentinel/entra-privileged-role-grant.kql) · [OAuth grants](Sentinel/entra-oauth-consent-events.kql) · [App credential changes](Sentinel/entra-app-credential-changes.kql)
+**Cloud identity abuse:** [Role assignments](Sentinel/entra-privileged-role-grant.kql) · [OAuth grants](Sentinel/entra-oauth-consent-events.kql) · [App credential changes](Sentinel/entra-app-credential-changes.kql) · [Shared-IP service principal hunt](DefenderXDR/entra-multiple-service-principals-same-ip.kql)
 
 **Endpoint tradecraft:** [Remote MSHTA](DefenderXDR/remote-mshta.kql) · [Regsvr32 scriptlets](DefenderXDR/regsvr32-scriptlet.kql) · [PowerShell encoding](DefenderXDR/powershell-encoded-command.kql)
 
