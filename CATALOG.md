@@ -36,7 +36,7 @@ Original research queries organised for Microsoft Defender XDR, Microsoft Sentin
 | Sentinel | [Multi-account sign-in failures from IP](Sentinel/entra-failed-signin-spray.kql) | T1110.003 |
 | Sentinel | [OAuth delegated permission grants](Sentinel/entra-oauth-consent-events.kql) | T1098 |
 | Sentinel | [Service principal and app credential changes](Sentinel/entra-app-credential-changes.kql) | T1098.001 |
-| Legacy KQL | [Numeric IPv4 command-line candidates](Detection-Engineering/KQL/numeric-ipv4.kql) | T1027 (context dependent) |
+| Legacy KQL | [Obfuscated IPv4 in LOLBin command lines](Detection-Engineering/KQL/numeric-ipv4.kql) | T1027 (context dependent); see [network corroboration guide](Threat-Hunting/clickfix.md) |
 | Legacy KQL | [Office child interpreter](Detection-Engineering/KQL/office-child-process.kql) | T1059 |
 
 ## Method
