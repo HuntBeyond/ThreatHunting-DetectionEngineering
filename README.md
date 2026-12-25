@@ -27,7 +27,7 @@ A defender-first, independent library of **KQL hunting queries, detection rules,
 
 **NemesIIS / IIS exploitation (research draft):** [Hunting guide](Threat-Hunting/nemesiis.md) · [Compiler correlation KQL](DefenderXDR/nemesiis-compiler-correlation.kql) · [WAF SPL](Detection-Engineering/SPL/nemesiis-waf.spl)
 
-**ClickFix / numeric IPv4 host obfuscation:** [Hunting guide](Threat-Hunting/clickfix.md) · [Existing KQL](Detection-Engineering/KQL/numeric-ipv4.kql) · [Offline IPv4 normalizer](Python-Tools/ipv4.py)
+**ClickFix / numeric IPv4 host obfuscation:** [Hunting guide](Threat-Hunting/clickfix.md) · [Decimal, hexadecimal and octal command-line hunt](Detection-Engineering/KQL/numeric-ipv4.kql) · [Offline IPv4 normalizer](Python-Tools/ipv4.py)
 
 **Cloud identity abuse:** [Role assignments](Sentinel/entra-privileged-role-grant.kql) · [OAuth grants](Sentinel/entra-oauth-consent-events.kql) · [App credential changes](Sentinel/entra-app-credential-changes.kql)
 
